@@ -211,6 +211,12 @@ case "${host_cpu}" in
   iq2000)
 	machine_dir=iq2000
 	;;
+  isa)
+	# An instruction set from a description: see libc/machine/isa.
+	machine_dir=isa
+	libm_machine_dir=isa
+	have_init_fini=no
+	;;
   lm32)
 	machine_dir=lm32
 	;;
@@ -782,6 +788,10 @@ newlib_cflags="${newlib_cflags} -DCLOCK_PROVIDED -DMALLOC_PROVIDED -DEXIT_PROVID
   mips64vr*-*-*)
 	default_newlib_io_long_long="yes"
 	newlib_cflags="${newlib_cflags} -DMISSING_SYSCALL_NAMES"
+	;;
+  isa-*-*)
+	syscall_dir=syscalls
+	default_newlib_io_long_long="yes"
 	;;
   mips*-*-elf*)
 	default_newlib_io_long_long="yes"

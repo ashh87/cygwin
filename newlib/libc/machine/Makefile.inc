@@ -64,6 +64,9 @@ endif
 if HAVE_LIBC_MACHINE_IQ2000
 include %D%/iq2000/Makefile.inc
 endif
+if HAVE_LIBC_MACHINE_ISA
+include %D%/isa/Makefile.inc
+endif
 if HAVE_LIBC_MACHINE_LM32
 include %D%/lm32/Makefile.inc
 endif

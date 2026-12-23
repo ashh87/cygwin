@@ -84,7 +84,8 @@
 #define _POINTER_INT short
 #endif
 
-#if defined(__m68k__) || defined(__mc68000__) || defined(__riscv)
+#if defined(__m68k__) || defined(__mc68000__) || defined(__riscv) \
+  || defined(__isa__)
 #define _READ_WRITE_RETURN_TYPE _ssize_t
 #endif
 

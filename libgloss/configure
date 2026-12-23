@@ -698,6 +698,8 @@ CONFIG_LM32_FALSE
 CONFIG_LM32_TRUE
 CONFIG_LIBNOSYS_FALSE
 CONFIG_LIBNOSYS_TRUE
+CONFIG_ISA_FALSE
+CONFIG_ISA_TRUE
 CONFIG_IQ2000_FALSE
 CONFIG_IQ2000_TRUE
 CONFIG_I960_FALSE
@@ -2889,6 +2891,9 @@ case "${target}" in
   riscv*-*-*)
 	config_riscv=true
 	;;
+  isa-*-*)
+	config_isa=true
+	;;
   powerpc-*-*|powerpcle-*-*)
 	ac_config_files="$ac_config_files rs6000/Makefile"
 
@@ -3127,6 +3132,14 @@ fi
 else
   CONFIG_IQ2000_TRUE='#'
   CONFIG_IQ2000_FALSE=
+fi
+
+   if test x$config_isa = xtrue; then
+  CONFIG_ISA_TRUE=
+  CONFIG_ISA_FALSE='#'
+else
+  CONFIG_ISA_TRUE='#'
+  CONFIG_ISA_FALSE=
 fi
 
    if test x$config_libnosys = xtrue; then
@@ -5362,6 +5375,7 @@ case "${target}" in
   h8300*-*-*) ;;
   h8500-*-*) ;;
   i345686-*-sco*) ;;
+  isa-*-*) ;;
   lm32-*-*) ;;
   m32r-*-*) ;;
   mn10?00-*-*) ;;
@@ -5877,6 +5891,10 @@ Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${CONFIG_IQ2000_TRUE}" && test -z "${CONFIG_IQ2000_FALSE}"; then
   as_fn_error $? "conditional \"CONFIG_IQ2000\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
+if test -z "${CONFIG_ISA_TRUE}" && test -z "${CONFIG_ISA_FALSE}"; then
+  as_fn_error $? "conditional \"CONFIG_ISA\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${CONFIG_LIBNOSYS_TRUE}" && test -z "${CONFIG_LIBNOSYS_FALSE}"; then

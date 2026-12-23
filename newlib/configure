@@ -621,6 +621,8 @@ HAVE_LIBM_MACHINE_NDS32_FALSE
 HAVE_LIBM_MACHINE_NDS32_TRUE
 HAVE_LIBM_MACHINE_MIPS_FALSE
 HAVE_LIBM_MACHINE_MIPS_TRUE
+HAVE_LIBM_MACHINE_ISA_FALSE
+HAVE_LIBM_MACHINE_ISA_TRUE
 HAVE_LIBM_MACHINE_I386_FALSE
 HAVE_LIBM_MACHINE_I386_TRUE
 HAVE_LIBM_MACHINE_ARM_FALSE
@@ -715,6 +717,8 @@ HAVE_LIBC_MACHINE_M32C_FALSE
 HAVE_LIBC_MACHINE_M32C_TRUE
 HAVE_LIBC_MACHINE_LM32_FALSE
 HAVE_LIBC_MACHINE_LM32_TRUE
+HAVE_LIBC_MACHINE_ISA_FALSE
+HAVE_LIBC_MACHINE_ISA_TRUE
 HAVE_LIBC_MACHINE_IQ2000_FALSE
 HAVE_LIBC_MACHINE_IQ2000_TRUE
 HAVE_LIBC_MACHINE_I960_FALSE
@@ -5918,6 +5922,13 @@ else
   HAVE_LIBC_MACHINE_IQ2000_TRUE='#'
   HAVE_LIBC_MACHINE_IQ2000_FALSE=
 fi
+ if test "${machine_dir}" = isa; then
+  HAVE_LIBC_MACHINE_ISA_TRUE=
+  HAVE_LIBC_MACHINE_ISA_FALSE='#'
+else
+  HAVE_LIBC_MACHINE_ISA_TRUE='#'
+  HAVE_LIBC_MACHINE_ISA_FALSE=
+fi
  if test "${machine_dir}" = lm32; then
   HAVE_LIBC_MACHINE_LM32_TRUE=
   HAVE_LIBC_MACHINE_LM32_FALSE='#'
@@ -6354,6 +6365,14 @@ fi
 else
   HAVE_LIBM_MACHINE_I386_TRUE='#'
   HAVE_LIBM_MACHINE_I386_FALSE=
+fi
+
+   if test "${libm_machine_dir}" = "isa"; then
+  HAVE_LIBM_MACHINE_ISA_TRUE=
+  HAVE_LIBM_MACHINE_ISA_FALSE='#'
+else
+  HAVE_LIBM_MACHINE_ISA_TRUE='#'
+  HAVE_LIBM_MACHINE_ISA_FALSE=
 fi
 
    if test "${libm_machine_dir}" = "mips"; then
@@ -7893,6 +7912,10 @@ if test -z "${HAVE_LIBC_MACHINE_IQ2000_TRUE}" && test -z "${HAVE_LIBC_MACHINE_IQ
   as_fn_error $? "conditional \"HAVE_LIBC_MACHINE_IQ2000\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
+if test -z "${HAVE_LIBC_MACHINE_ISA_TRUE}" && test -z "${HAVE_LIBC_MACHINE_ISA_FALSE}"; then
+  as_fn_error $? "conditional \"HAVE_LIBC_MACHINE_ISA\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
 if test -z "${HAVE_LIBC_MACHINE_LM32_TRUE}" && test -z "${HAVE_LIBC_MACHINE_LM32_FALSE}"; then
   as_fn_error $? "conditional \"HAVE_LIBC_MACHINE_LM32\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
@@ -8079,6 +8102,10 @@ Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${HAVE_LIBM_MACHINE_I386_TRUE}" && test -z "${HAVE_LIBM_MACHINE_I386_FALSE}"; then
   as_fn_error $? "conditional \"HAVE_LIBM_MACHINE_I386\" was never defined.
+Usually this means the macro was only invoked conditionally." "$LINENO" 5
+fi
+if test -z "${HAVE_LIBM_MACHINE_ISA_TRUE}" && test -z "${HAVE_LIBM_MACHINE_ISA_FALSE}"; then
+  as_fn_error $? "conditional \"HAVE_LIBM_MACHINE_ISA\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
 if test -z "${HAVE_LIBM_MACHINE_MIPS_TRUE}" && test -z "${HAVE_LIBM_MACHINE_MIPS_FALSE}"; then

@@ -1,0 +1,10 @@
+# The machine that simulates gives a program its files and its end, and the linker
+# script isa-host.ld memory, unless the program brings one (-T).
+
+%rename link	sim_link
+
+*lib:
+--start-group %{specs=nano.specs:-lc_nano;:-lc} -lsim --end-group
+
+*link:
+%(sim_link) %{!T*:-T isa-host.ld%s}

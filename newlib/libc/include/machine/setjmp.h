@@ -437,6 +437,12 @@ _BEGIN_STD_C
 #endif
 #endif
 
+#ifdef __isa__
+/* As many as the compiler says that a function keeps for its caller.  */
+#define _JBTYPE unsigned long
+#define _JBLEN __isa_saved_registers__
+#endif
+
 #ifdef __CSKYABIV2__
 #define _JBTYPE unsigned long
 #if defined(__CK801__)

@@ -228,6 +228,15 @@
 #endif
 #endif
 
+#ifdef __isa__
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define __IEEE_BIG_ENDIAN
+#else
+#define __IEEE_LITTLE_ENDIAN
+#endif
+#define __OBSOLETE_MATH_DEFAULT 1
+#endif
+
 #ifdef __i960__
 #define __IEEE_LITTLE_ENDIAN
 #endif
